@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>VYRO — Conecte. Compartilhe. Viva.</title>
+<meta name="claude:search" content="VYRO é uma rede social em tema escuro com banco de dados compartilhado. Pessoas criam perfil, publicam fotos em um mural de duas colunas, enviam flashes de 24 horas, curtem, comentam, seguem, conversam e recebem avisos. Visual roxo, azul e preto com avatares hexagonais.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#06050c;--s1:#0f0d1c;--s2:#1a1730;--ln:#2b2650;--tx:#f1effc;--mu:#8f8aae;--p:#8b5cf6;--b:#3b82f6;--gr:linear-gradient(135deg,#8b5cf6,#3b82f6);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--tx);font:15px/1.45 "Avenir Next","Trebuchet MS",system-ui,sans-serif;height:100%;display:flex;justify-content:center}
+#app{width:100%;max-width:480px;height:100%;display:flex;flex-direction:column;position:relative;background:radial-gradient(120% 60% at 100% 0,#1a1040 0,transparent 60%),var(--bg)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,textarea{font:inherit;color:var(--tx);background:var(--s2);border:1px solid var(--ln);border-radius:14px;padding:11px 14px;width:100%;outline:none}
+input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--p)}
+header{display:flex;align-items:center;justify-content:space-between;padding:10px 16px}
+.logo{font-weight:800;font-size:24px;letter-spacing:4px;display:flex;align-items:center;gap:8px}
+.logo svg{width:28px;height:28px}
+main{flex:1;overflow-y:auto;padding:0 12px 96px}
+.hx{border-radius:50%;flex:none}
+.hx.ring{background:var(--gr);padding:3px}
+.hx .in{width:100%;height:100%;border-radius:50%;background-size:cover;background-position:center;display:grid;place-items:center;font-weight:700;color:#fff}
+.flash{display:flex;gap:14px;overflow-x:auto;padding:6px 4px 14px}
+.fl{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;color:var(--mu);flex:none;width:62px}
+.chips{display:flex;gap:8px;margin:2px 0 12px}
+.chip{padding:7px 16px;border-radius:20px;background:var(--s1);border:1px solid var(--ln);color:var(--mu)}
+.chip.on{background:var(--gr);color:#fff;border-color:transparent;font-weight:700}
+.cols{display:flex;gap:10px;align-items:flex-start}
+.cols>div{flex:1;display:flex;flex-direction:column;gap:10px;min-width:0}
+.card{background:var(--s1);border:1px solid var(--ln);border-radius:20px 20px 20px 4px;overflow:hidden;cursor:pointer}
+.card img{width:100%;display:block}
+.poster{padding:22px 14px;font-weight:700;font-size:17px;line-height:1.25;word-break:break-word}
+.cf{display:flex;align-items:center;gap:7px;padding:9px 10px;font-size:13px}
+.cf span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mu{color:var(--mu);font-size:13px}
+.btn{background:var(--gr);border-radius:14px;padding:11px 18px;font-weight:700;text-align:center;cursor:pointer}
+.btn.alt{background:var(--s2);border:1px solid var(--ln)}
+.row{display:flex;align-items:center;gap:12px;padding:10px 4px;cursor:pointer}
+.row .g{flex:1;min-width:0}
+.pill{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:2px;background:#15122bf2;border:1px solid var(--ln);border-radius:32px;padding:6px 8px;box-shadow:0 8px 30px #000a;z-index:5}
+.pill button{display:flex;flex-direction:column;align-items:center;font-size:10px;color:var(--mu);padding:4px 11px;position:relative}
+.pill button b{font-size:19px;font-weight:400;line-height:1.1}
+.pill .on{color:var(--tx)}.pill .on b{color:var(--p)}
+.pill .mk{width:48px;height:48px;border-radius:16px 16px 16px 4px;background:var(--gr);color:#fff;font-size:26px;justify-content:center;margin:0 6px;padding:0}
+.dot{position:absolute;top:0;right:6px;background:#ec4899;color:#fff;font-size:10px;border-radius:9px;padding:0 5px}
+.sheet{position:absolute;inset:0;background:#000b;z-index:20;display:flex;align-items:flex-end}
+.sheet>div{width:100%;max-height:92%;overflow-y:auto;background:var(--s1);border-radius:26px 26px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--ln)}
+.sheet img{width:100%;border-radius:18px;margin:10px 0}
+.act{display:flex;gap:18px;font-size:15px;margin:8px 0}
+.act .lk{color:#c4b5fd}.act .lk.on{color:#a78bfa;font-weight:700}
+.cm{display:flex;gap:8px;margin-top:10px}.cm input{padding:9px 12px}
+.bub{max-width:80%;padding:9px 13px;border-radius:18px 18px 18px 4px;background:var(--s2);word-break:break-word}
+.bub.me{align-self:flex-end;background:var(--gr);border-radius:18px 18px 4px 18px}
+.chat{display:flex;flex-direction:column;gap:6px;padding:8px 0}
+.bar{display:flex;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--ln)}
+.stats{display:flex;gap:18px;text-align:center}.stats b{display:block;font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}
+.grid>div{aspect-ratio:1;border-radius:14px;overflow:hidden;background-size:cover;background-position:center;display:grid;place-items:center;font-size:11px;padding:6px;text-align:center;cursor:pointer;background-color:var(--s2)}
+.ov{position:fixed;inset:0;background:#000e;z-index:40;display:flex;justify-content:center}
+.sv{width:100%;max-width:480px;height:100%;position:relative;display:grid;place-items:center;background-size:cover;background-position:center;font-size:26px;font-weight:700;text-align:center;padding:30px}
+.sv .top{position:absolute;top:calc(18px + env(safe-area-inset-top,0px));left:16px;right:16px;display:flex;align-items:center;gap:10px;font-size:15px;font-weight:400;text-align:left}
+.sv i{position:absolute;top:calc(8px + env(safe-area-inset-top,0px));left:16px;right:16px;height:3px;background:#fff3;border-radius:2px;overflow:hidden}.sv i b{display:block;height:100%;width:0;background:#fff;transition:width 5s linear}
+.toast{position:fixed;bottom:110px;left:50%;transform:translateX(-50%);background:var(--s2);border:1px solid var(--p);padding:9px 16px;border-radius:20px;z-index:50;font-size:14px}
+.tabs{display:flex;gap:8px;margin:6px 0 12px}.tabs button{flex:1;padding:9px;border-radius:14px;background:var(--s1);border:1px solid var(--ln)}.tabs .on{background:var(--gr);font-weight:700;border-color:transparent}
+.ctr{padding:36px 22px;display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center}
+.ctr h1{font-size:42px;letter-spacing:7px;background:var(--gr);-webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes up{from{opacity:0;transform:translateY(16px) scale(.98)}}
+@keyframes pop{40%{transform:scale(1.35)}}
+@keyframes slide{from{transform:translateY(100%)}}
+@keyframes fade{from{opacity:0}}
+@keyframes glow{50%{filter:brightness(1.4) saturate(1.3)}}
+.an .card,.an .row,.an .vp,.an .chips,.an .flash,.an .ctr>*,.an .stats{animation:up .5s cubic-bezier(.2,.8,.2,1) both}
+.an .cols>div:nth-child(2) .card{animation-delay:.08s}.an .card:nth-child(2){animation-delay:.1s}.an .card:nth-child(3){animation-delay:.2s}.an .row:nth-child(2n){animation-delay:.07s}.an .ctr>:nth-child(2){animation-delay:.07s}.an .ctr>:nth-child(3){animation-delay:.14s}.an .ctr>:nth-child(4){animation-delay:.21s}
+.sa .sheet{animation:fade .25s both}.sa .sheet>div{animation:slide .35s cubic-bezier(.2,.8,.2,1) both}
+button,.btn,.card{transition:transform .15s,opacity .15s}button:active,.btn:active,.card:active{transform:scale(.95)}
+.pill button b{transition:transform .25s cubic-bezier(.3,1.6,.5,1)}.pill .on b{transform:translateY(-3px) scale(1.2)}
+.lk.pop{animation:pop .5s}.fl .hx.ring{animation:glow 2.6s ease-in-out infinite}.toast{animation:up .3s both}
+.card video{width:100%;display:block}
+main.vm{padding:0 12px;scroll-snap-type:y mandatory;scroll-padding-top:44px}
+.vt{position:sticky;top:0;z-index:4;display:flex;gap:8px;padding:2px 0 8px;background:rgba(6,5,12,.85)}
+.vp{position:relative;height:calc(100dvh - 180px);scroll-snap-align:start;border-radius:22px;overflow:hidden;margin-bottom:10px;background:#000}
+.vp video{width:100%;height:100%;object-fit:cover}
+.vo{position:absolute;left:12px;right:70px;bottom:84px;display:flex;gap:8px;text-shadow:0 1px 6px #000;font-size:14px;cursor:pointer}
+.vs{position:absolute;right:10px;bottom:90px;display:flex;flex-direction:column;gap:14px}
+.vs button{width:46px;height:46px;border-radius:16px 16px 16px 4px;background:#15122bcc;font-size:20px}.vs .on{background:var(--gr);animation:pop .4s}
+@keyframes rflow{50%{background-position:100% 50%}}
+@keyframes bubin{from{opacity:0;transform:translateY(10px) scale(.9)}}
+@keyframes zoom{from{opacity:0;transform:scale(.7)}}
+@keyframes burst{to{transform:translate(var(--x),var(--y)) scale(.3);opacity:0}}
+@keyframes flash{to{opacity:0}}
+.hx.ring{background-size:300% 300%;animation:rflow 5s ease-in-out infinite}
+.ctr h1{background-size:250% 100%;animation:rflow 6s ease-in-out infinite}
+.logo svg{animation:bob 3.2s ease-in-out infinite}
+.dot{animation:pop 1.8s ease-in-out infinite}
+.an main>:not(.cols){animation:up .45s cubic-bezier(.2,.8,.2,1) both}
+.an .bub{animation:bubin .3s both}
+.an .grid>div{animation:zoom .4s both}.an .grid>div:nth-child(3n+2){animation-delay:.05s}.an .grid>div:nth-child(3n){animation-delay:.1s}
+.row{transition:background .2s}
+@media(hover:hover){.card:hover:not(:active){transform:translateY(-3px)}.row:hover{background:#ffffff0a;border-radius:14px}}
+.pt{position:fixed;pointer-events:none;z-index:70;font-size:15px;color:var(--p);animation:burst .7s ease-out both}
+.cam{position:fixed;inset:0;z-index:45;background:#000;display:flex;flex-direction:column;align-items:center;animation:fade .25s both}
+.cam canvas{flex:1;min-height:0;width:100%;max-width:480px;object-fit:contain}
+.cam .cx{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:16px;z-index:2;font-size:26px;text-shadow:0 1px 6px #000}
+.cb{width:100%;max-width:480px;padding:12px 14px calc(14px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:14px}
+.fxs{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}.fxs .chip{flex:none}
+.sr{display:flex;align-items:center;justify-content:space-between;padding:0 18px}
+.rb{width:48px;height:48px;border-radius:16px 16px 16px 4px;background:var(--s2);font-size:22px}
+.sh{width:72px;height:72px;border-radius:50%;border:4px solid #fff;background:var(--gr);box-shadow:inset 0 0 0 4px #000;animation:glow 2.4s ease-in-out infinite}
+.shf{position:absolute;inset:0;background:#fff;pointer-events:none;animation:flash .35s both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@keyframes bob{50%{transform:translateY(-5px) rotate(2deg)}}
+.pet{animation:bob 2.6s ease-in-out infinite;object-fit:contain;flex:none}.pet.f{filter:saturate(.55);animation-duration:4s}.pet.x{filter:grayscale(.85) brightness(.7);animation-duration:6s}
+.pal{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:0;right:0;margin:0 auto;width:max-content;max-width:92%;display:flex;gap:10px;align-items:center;background:var(--s2);border:1px solid var(--p);border-radius:22px 22px 22px 4px;padding:8px 16px;z-index:60;animation:up .35s both;box-shadow:0 8px 30px #000a}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const G=['#7c3aed,#2563eb','#a855f7,#ec4899','#2563eb,#06b6d4','#6d28d9,#1e3a8a','#9333ea,#3b82f6'],DAY=864e5,T=['users','posts','stories','likes','comments','follows','msgs','notifs','blocks','groups','gmsgs','pets'];
+const $=s=>document.querySelector(s),esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const q=s=>String(s).replace(/[^\w-]/g,''),img=s=>typeof s==='string'&&s.indexOf('data:image/')===0&&!/[\s"'()<>]/.test(s)?s:'';
+let unlocked=false,pw,pop='',ls='',vk='',obs,db,uid,C={},V={t:'mural',a:null},F='all',sheet=null,menu=null,state='load',ready=false,N={mode:'post',img:'',txt:''},Q='',P={ph:''},seen=0;
+T.forEach(n=>C[n]=[]);
+try{seen=+localStorage.getItem('vyro-seen')||0}catch(e){}
+const me=()=>C.users.find(u=>u.id===uid),usr=id=>C.users.find(u=>u.id===id)||{id,h:'alguém',name:'Alguém',c:0};
+const blk=id=>C.blocks.some(b=>(b.a===uid&&b.b===id)||(b.a===id&&b.b===uid)),folg=id=>C.follows.some(f=>f.a===uid&&f.b===id);
+const ago=t=>{const m=(Date.now()-t)/6e4;return m<1?'agora':m<60?Math.floor(m)+' min':m<1440?Math.floor(m/60)+' h':Math.floor(m/1440)+' d'};
+try{unlocked=localStorage.getItem('vyro-u')==='1'}catch(e){}
+async function hashPw(p,s){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveBits']),b=await crypto.subtle.deriveBits({name:'PBKDF2',salt:new TextEncoder().encode(s),iterations:150000,hash:'SHA-256'},k,256);return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function setPwDoc(a){const s=crypto.randomUUID();await D('data/users/'+uid).doc('pw').set({s,h:await hashPw(a,s)})}
+function lockView(){if(fg)return fgView();const nw=pw===false;return`<main><div class="ctr"><h1>VYRO</h1><p class="mu">${nw?'Crie uma senha para proteger sua conta':'Olá, '+esc(me().name)+'! Digite sua senha'}</p><input id="lp" type="password" placeholder="Senha" onkeydown="if(event.key==='Enter')unlock()">${nw?'<input id="lp2" type="password" placeholder="Repita a senha"><input id="lk" placeholder="Palavra-chave secreta (para recuperar a senha)" autocomplete="off">':''}<div class="btn" style="width:100%" onclick="unlock()">${nw?'Salvar senha':'Entrar'}</div>${nw?'':'<button class="mu" onclick="fg=1;render()">Esqueci a senha</button>'}</div></main>`}
+async function unlock(){const a=$('#lp').value;try{if(pw===false){if(a.length<6)return toast('Mínimo de 6 caracteres');if(a!==$('#lp2').value)return toast('As senhas não conferem');const k=$('#lk').value.trim();if(k.length<4)return toast('Crie uma palavra-chave de 4 ou mais caracteres');await setPwDoc(a);await setKw(k);pw=true}else{const d=(await D('data/users/'+uid).doc('pw').get()).data();if(!d||await hashPw(a,d.s)!==d.h)return toast('Senha incorreta')}unlocked=true;try{localStorage.setItem('vyro-u','1')}catch(e){}render()}catch(e){toast('Não foi possível verificar a senha')}}
+function legalView(){return`<div style="line-height:1.55;font-size:14px"><h3>Termos de uso</h3><p>O VYRO é um espaço para conectar pessoas. Use com respeito. Não é permitido publicar conteúdo ilegal, violento, de assédio, discriminação, nudez, golpes ou que envolva menores de forma imprópria, nem se passar por outra pessoa. Conteúdos e contas que violarem estas regras podem ser removidos. O uso é permitido a maiores de 13 anos; menores de 18 precisam da autorização de um responsável. Você é responsável pelo que publica e pela guarda da sua senha.</p><h3 style="margin-top:14px">Política de privacidade</h3><p>Guardamos: nome, usuário, biografia e foto; suas publicações, comentários, curtidas, seguidores e mensagens; e uma versão criptografada da sua senha. Publicações, perfil e flashes ficam visíveis para outros usuários. Usamos esses dados apenas para o app funcionar. Você pode bloquear e denunciar usuários, e pode excluir sua conta a qualquer momento: isso apaga seu perfil, publicações, comentários, curtidas, seguidores e mensagens.</p><p class="mu" style="margin-top:14px">Contato: [e-mail de contato do VYRO]</p><div class="btn alt" style="margin-top:14px" onclick="go('edit')">Voltar</div></div>`}
+function delView(){return`<div class="ctr" style="padding:20px 0"><h3>Excluir minha conta</h3><p class="mu">Isso apaga seu perfil, publicações, flashes, comentários, curtidas, seguidores e mensagens. Não dá para desfazer.</p><input id="dp" type="password" placeholder="Digite sua senha para confirmar"><div class="btn" style="width:100%;background:#b91c4c" onclick="delAccount()">Excluir para sempre</div><div class="btn alt" style="width:100%" onclick="go('edit')">Cancelar</div></div>`}
+async function delAccount(){const a=$('#dp').value;try{const d=(await D('data/users/'+uid).doc('pw').get()).data();if(!d||await hashPw(a,d.s)!==d.h)return toast('Senha incorreta');const mine=C.posts.filter(p=>p.by===uid).map(p=>p.id),X=[];C.posts.filter(p=>p.by===uid).forEach(p=>X.push(['posts',p.id]));C.stories.filter(s=>s.by===uid).forEach(s=>X.push(['stories',s.id]));C.likes.filter(l=>l.by===uid||mine.includes(l.p)).forEach(l=>X.push(['likes',l.id]));C.comments.filter(c=>c.by===uid||mine.includes(c.p)).forEach(c=>X.push(['comments',c.id]));C.follows.filter(f=>f.a===uid||f.b===uid).forEach(f=>X.push(['follows',f.id]));C.msgs.filter(m=>m.a===uid||m.b===uid).forEach(m=>X.push(['msgs',m.id]));C.notifs.filter(n=>n.to===uid||n.from===uid).forEach(n=>X.push(['notifs',n.id]));C.blocks.filter(b=>b.a===uid).forEach(b=>X.push(['blocks',b.id]));C.gmsgs.filter(g=>g.by===uid).forEach(g=>X.push(['gmsgs',g.id]));C.pets.filter(p=>p.id===uid).forEach(p=>X.push(['pets',p.id]));await Promise.all(X.map(x=>D(x[0]).doc(x[1]).delete()));await D('data/users/'+uid).doc('pw').delete();await D('users').doc(uid).delete();unlocked=false;pw=undefined;try{localStorage.removeItem('vyro-u')}catch(e){}V={t:'mural',a:null};toast('Conta excluída');render()}catch(e){toast('Não foi possível excluir. Tente de novo.')}}
+let fg=0,fs=1;
+async function setKw(k){const s=crypto.randomUUID();await D('data/users/'+uid).doc('kw').set({s,h:await hashPw(k.trim().toLowerCase(),s)})}
+function fgView(){return fs===1?`<main><div class="ctr"><h1>VYRO</h1><p class="mu">Recuperar senha · etapa 1 de 2</p><input id="f1" placeholder="Confirme seu @usuário" autocapitalize="none"><div class="btn" style="width:100%" onclick="fgNext()">Continuar</div><button class="mu" onclick="fg=0;fs=1;render()">Voltar</button></div></main>`:`<main><div class="ctr"><h1>VYRO</h1><p class="mu">Recuperar senha · etapa 2 de 2</p><input id="f2" placeholder="Sua palavra-chave secreta" autocomplete="off"><input id="f3" type="password" placeholder="Nova senha (mín. 6 caracteres)"><input id="f4" type="password" placeholder="Repita a nova senha"><div class="btn" style="width:100%" onclick="fgDone()">Trocar senha</div><button class="mu" onclick="fg=0;fs=1;render()">Cancelar</button></div></main>`}
+function fgNext(){const v=$('#f1').value.trim().toLowerCase().replace(/^@/,'');if(v!==me().h)return toast('Usuário não confere');fs=2;render()}
+async function fgDone(){let b={n:0,t:0};try{b=JSON.parse(localStorage.getItem('vyro-bad'))||b}catch(e){}if(b.n>=5&&Date.now()-b.t<3e5)return toast('Muitas tentativas. Aguarde 5 minutos.');const k=$('#f2').value.trim().toLowerCase(),a=$('#f3').value;if(a.length<6)return toast('A nova senha precisa ter 6 ou mais caracteres');if(a!==$('#f4').value)return toast('As senhas não conferem');try{const d=(await D('data/users/'+uid).doc('kw').get()).data();if(!d)return toast('Sua conta ainda não tem palavra-chave');if(await hashPw(k,d.s)!==d.h){try{localStorage.setItem('vyro-bad',JSON.stringify({n:b.n+1,t:Date.now()}))}catch(e){}return toast('Palavra-chave incorreta')}await setPwDoc(a);try{localStorage.removeItem('vyro-bad');localStorage.setItem('vyro-u','1')}catch(e){}fg=0;fs=1;unlocked=true;toast('Senha trocada');render()}catch(e){toast('Não foi possível trocar a senha')}}
+async function chgKw(){const a=$('#kp').value,k=$('#kn').value.trim();if(k.length<4)return toast('Palavra-chave: mínimo 4 caracteres');try{const d=(await D('data/users/'+uid).doc('pw').get()).data();if(!d||await hashPw(a,d.s)!==d.h)return toast('Senha incorreta');await setKw(k);$('#kp').value='';$('#kn').value='';toast('Palavra-chave salva')}catch(e){toast('Não foi possível salvar')}}
+const TH=[['Roxo','#8b5cf6','#3b82f6'],['Rosa','#ec4899','#8b5cf6'],['Verde','#10b981','#3b82f6'],['Laranja','#f97316','#ec4899'],['Ciano','#06b6d4','#6366f1'],['Vermelho','#ef4444','#f9
